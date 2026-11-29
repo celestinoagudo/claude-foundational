@@ -95,3 +95,31 @@ Prompt Engineering
       - Decision-making scenarios
       - Critical thinking tasks
       - Any situation where you want Claude to consider multiple angles
+
+RAG Workflow:
+- Step 1: Chunk Your Source Text - First, we take our source document and break it into manageable chunks. For this example, we'll use two simple text sections
+- Step 2: Generate Embeddings - Next, we convert each text chunk into numerical embeddings using an embedding model. To make this easier to understand, let's imagine we have a perfect embedding model that always returns exactly two numbers, and we know what each number represents.
+  - Normalization: The embedding API typically performs a normalization step that scales each vector to have a magnitude of 1.0.
+- Step 3: Store in Vector Database
+- Step 4: Process User Query, When a user asks a question like "I'm curious about the company. In particular, what did the software engineering dept do this year?", we run their query through the same embedding model.
+- Step 5: Find Similar Embeddings
+
+How Similarity Works: Cosine Similarity - The vector database uses cosine similarity to determine which embeddings are most similar. This measures the cosine of the angle between two vectors.
+  Key points about cosine similarity:
+  - Results range from -1 to 1
+  - Values close to 1 mean high similarity
+  - Values close to -1 mean very different
+  - 0 means perpendicular (no relationship)
+Cosine Distance
+You'll often see "cosine distance" in vector database documentation. This is simply calculated as (1 - cosine similarity). With cosine distance:
+  - Values close to 0 mean high similarity
+  - Larger values mean less similarity
+  - This adjustment makes the numbers easier to interpret in many contexts.
+
+Prompt caching is a feature that speeds up Claude's responses and reduces the cost of text generation by reusing computational work from previous requests. Instead of throwing away all the processing work after each request, Claude can save and reuse it when you send similar content again.
+Cache Breakpoints - Caching isn't enabled automatically - you need to manually add cache breakpoints to specific blocks in your messages. Here's how it works:
+ - You must manually add a 'cache breakpoint' to a block
+ - Work done for everything before the breakpoint will be cached
+ - Cache will only be used on follow-up requests if the content up to and including the breakpoint is identical
+ - Minimum Content Length: 1024
+
