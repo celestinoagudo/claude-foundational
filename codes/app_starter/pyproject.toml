@@ -10,3 +10,10 @@ dependencies = [
     "pydantic>=2.11.3",
     "pytest>=8.3.5",
 ]
+
+[dependency-groups]
+dev = [
+    "pypdf>=7.4.0",
+    "python-docx>=1.2.0",
+    "reportlab>=5.1.0",
+]
